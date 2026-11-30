@@ -1,4 +1,4 @@
-# Image Segmentation Using Thresholding Techniques in OpenCV
+# EXP8- Image Segmentation Using Thresholding Techniques in OpenCV
 # NAME : DEEPAKKUMAR S
 # REG NO : 212225230042
 ## Aim
