@@ -1,5 +1,6 @@
 # Image Segmentation Using Thresholding Techniques in OpenCV
-
+# NAME : DEEPAKKUMAR S
+# REG NO : 212225230042
 ## Aim
 
 To segment an image using Global Thresholding, Adaptive Thresholding, and Otsu's Thresholding techniques using Python and OpenCV.
@@ -56,14 +57,70 @@ Convert the input image into grayscale format.
 Compare the results obtained from Global, Adaptive, and Otsu's thresholding methods.
 
 ## Program
+```
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
 
-## Developed By
+# Load the input image
+img = cv2.imread('parrot.png')
 
-**Name:** ____________________________
+# Convert image to grayscale
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-**Register No:** ______________________
+# Global Thresholding
+_, global_thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
 
+# Adaptive Mean Thresholding
+adaptive_mean = cv2.adaptiveThreshold(
+    gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+    cv2.THRESH_BINARY, 11, 2
+)
+
+# Adaptive Gaussian Thresholding
+adaptive_gaussian = cv2.adaptiveThreshold(
+    gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+    cv2.THRESH_BINARY, 11, 2
+)
+
+# Otsu's Thresholding
+_, otsu_thresh = cv2.threshold(
+    gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
+)
+
+# Display all images
+plt.figure(figsize=(12, 8))
+
+plt.subplot(2, 3, 1)
+plt.imshow(gray, cmap='gray')
+plt.title('Original Grayscale')
+plt.axis('off')
+
+plt.subplot(2, 3, 2)
+plt.imshow(global_thresh, cmap='gray')
+plt.title('Global Thresholding')
+plt.axis('off')
+
+plt.subplot(2, 3, 3)
+plt.imshow(adaptive_mean, cmap='gray')
+plt.title('Adaptive Mean')
+plt.axis('off')
+
+plt.subplot(2, 3, 4)
+plt.imshow(adaptive_gaussian, cmap='gray')
+plt.title('Adaptive Gaussian')
+plt.axis('off')
+
+plt.subplot(2, 3, 5)
+plt.imshow(otsu_thresh, cmap='gray')
+plt.title('Otsu Thresholding')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+```
 ## Output
+<img width="1266" height="672" alt="image" src="https://github.com/user-attachments/assets/acc230a4-9e05-44dd-a56e-1c9ea1f7c1f1" />
 
 ### Original Grayscale Image
 
